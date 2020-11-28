@@ -33,6 +33,14 @@ After current tenant is resolved, you can call `FromCurrentTenant(ctx context.Co
 
 The `DefaultConnStrResolver` resolve connection string value from config directly. And the `MultiTenancyConnStrResolver` use `TenantStore` to query current tenant info, once a host environment detected, a fallback resolve behavior to `DefaultConnStrResolver` would be performed
 
+
+#### For systems that use `Multi-tenancy` or `Hybrid` database mode
+ you can use `NewEnableMultiTenancyDataFilter(ctx context.Context)context.Context` to get a disable tenant filter context, and use this conext to access database
+
+### Default auto set tenant id value behavior
+when you create an entity, if current tenant id is not equal with TenantId value of this entity, in tenant site, the value will be always normalize to current tenant id
+You can also disable with `NewDisableAutoSetTenantId(ctx context.Context)context.Context ` to get a disable auto set context
+
 #### For application use [gorm](https://github.com/go-gorm/gorm)
 
 - 1. Add `HasTenant` field to your entity or add `MultiTenancy` to your struct
